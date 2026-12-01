@@ -1,0 +1,10 @@
+{
+  "name": "mindwell",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple, offline-friendly wellness frontend built with HTML, CSS, and JavaScript.",
+  "scripts": {
+    "start": "python -m http.server 8765 --bind 127.0.0.1",
+    "test": "node tests.js"
+  }
+}
