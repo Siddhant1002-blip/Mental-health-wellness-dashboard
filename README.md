@@ -1,140 +1,59 @@
-# Mental-health-wellness-dashboard
-A responsive frontend dashboard for tracking mood, stress, sleep, daily habits, and overall mental wellness.
+# MindWell
 
-## 1. Project Title
+A personal wellness frontend for daily check-ins, small habits, journaling, and mindful breathing.
 
-**Mental Health & Wellness Dashboard**
+## Run the project
 
-## 2. Introduction
+Open this folder in VS Code and use Live Server on `index.html`. Alternatively, open a terminal in this folder and run:
 
-Mental health and emotional well-being are important aspects of a healthy lifestyle. However, people often find it difficult to consistently track their mood, stress, sleep, and daily wellness habits.
+```powershell
+python -m http.server 8765 --bind 127.0.0.1
+```
 
-The **Mental Health & Wellness Dashboard** is a frontend web application designed to provide users with a simple and interactive platform for monitoring their daily mental wellness. It allows users to record their mood, track stress and sleep, monitor healthy habits, view wellness trends, and access self-care activities through a centralized dashboard.
+Visit http://127.0.0.1:8765. With Node installed, `npm start` runs the same server and `npm test` runs the small regression check. There are no npm dependencies and no install step.
 
-## 3. Problem Statement
+Opening `index.html` directly also displays the project, but browser storage behavior for file URLs varies. A local server is recommended so all five pages share one origin and their saved data reliably.
 
-People may experience changes in mood, stress, sleep, and daily habits without being aware of their long-term patterns. A lack of simple and accessible tracking tools can make it difficult to understand these patterns and maintain healthy routines.
+## Features
 
-Therefore, there is a need for a user-friendly platform that can visually organize wellness-related information and help users become more aware of their daily habits and emotional patterns.
+- Overview with real check-in data, a seven-day mood chart, and interactive habit checkboxes.
+- Daily check-in with five moods, a stress slider, sleep hours, and four habits.
+- One check-in per local calendar day. Saving again updates that day.
+- Journal with writing prompts, a word count, saved entries, and individual deletion.
+- One-minute breathing exercise: inhale for four seconds, hold for four, and exhale for four, repeated five times.
+- Responsive layouts, keyboard focus styles, native form validation, and reduced-motion support.
+- Local SVG artwork and system fonts. No external fonts, assets, APIs, or frameworks.
 
-## 4. Objectives
+## File guide
 
-The main objectives of this project are:
+| File | Purpose |
+| --- | --- |
+| `index.html` | Overview page and dashboard placeholders |
+| `tracker.html` | Daily check-in form |
+| `wellness.html` | Journal, saved entries, and breathing exercise |
+| `style.css` | Shared theme, layouts, components, and media queries |
+| `script.js` | Shared data functions and page-specific interaction functions |
+| `assets/` | Local botanical illustration and favicon |
+| `tests.js` | Small Node regression check; not loaded by the website |
+| `VIVA-GUIDE.md` | Explanation and suggested demonstration |
+| `object.js` | Original unrelated practice file, retained and unused |
 
-* To create a simple and user-friendly mental wellness dashboard.
-* To allow users to track their daily mood and stress levels.
-* To monitor sleep and healthy daily habits.
-* To visualize wellness data using interactive charts and graphs.
-* To provide basic self-care and wellness recommendations.
-* To provide a journaling feature for recording daily thoughts.
-* To include simple mindfulness and breathing activities.
-* To create a responsive interface that works across desktop and mobile devices.
+## Data and limitations
 
-## 5. Proposed Features
+The `mindwell-data` localStorage key stores a JSON object with `checkins`, `entries`, and `goals`. There is no server, login, cloud backup, encryption, or medical scoring. Data belongs to this browser profile and origin; anyone using that profile may see it. Do not use real sensitive information in a classroom demo. “About your data” explains storage and lets the user clear only MindWell data after confirmation. Clearing browser data also removes saved entries. If storage is blocked or full, forms retain input and display an error.
 
-### 🧠 Mood Tracking
+The dashboard intentionally starts empty instead of presenting sample data as real history. The chart leaves days without a check-in blank. Habits can be recorded before a full check-in.
 
-Users can record their daily mood and view their mood history over time.
+## Design customization
 
-### 📊 Wellness Analytics
+Change the colors in `:root` at the top of `style.css`. Upright system type and dark labels keep the cards easy to scan. CSS Grid handles columns; Flexbox aligns small groups. Media queries adapt the sidebar and cards for tablets and phones.
 
-The dashboard displays important wellness information such as mood, stress, sleep, and habit progress using charts and visual indicators.
+## History and weekly planner
 
-### 😴 Sleep Tracking
+Open History after saving a check-in. Select the last 7 days, last 30 days, or all dates. The page reads the same dated records as the overview. A day with only habits is labeled accordingly.
 
-Users can record their sleeping hours and monitor their sleep patterns.
+Open Weekly planner, enter a small goal and choose a date. The planner opens that week automatically. Tick the goal to complete it, browse weeks with the arrows, or delete the goal after confirmation. Each goal stores its ID, text, planned date and completion state. Older saved records start with an empty goals list.
 
-### 🎯 Daily Habit Tracking
+## Interactive activities
 
-Users can track activities such as:
-
-* Exercise
-* Water intake
-* Meditation
-* Sleep goals
-* Other healthy habits
-
-### ✍️ Personal Journal
-
-Users can write and save daily thoughts, feelings, or experiences.
-
-### 🧘 Wellness Activities
-
-The application provides simple mindfulness activities such as breathing exercises and relaxation exercises.
-
-### 🌱 Self-Care Recommendations
-
-Based on the user's tracked information, the interface can display basic wellness suggestions, such as taking a break, exercising, practicing breathing exercises, or improving sleep routines.
-
-### 📈 Wellness Score
-
-A simple wellness score can be generated from tracked factors such as mood, sleep, stress, and daily habits to give users an overall view of their wellness progress.
-
-## 6. Technology Stack
-
-**Frontend:**
-
-* HTML5
-* CSS3
-* JavaScript
-* React.js
-
-**UI & Styling:**
-
-* CSS / Tailwind CSS
-* Responsive Design
-
-**Data Visualization:**
-
-* Chart.js / Recharts
-
-**Data Storage:**
-
-* Browser LocalStorage
-
-**Development Tools:**
-
-* Visual Studio Code
-* Git
-* GitHub
-
-## 7. System Workflow
-
-The basic workflow of the application is:
-
-**User → Dashboard → Enter Wellness Data → Store Data → Analyze Data → Display Charts & Insights → Wellness Recommendations**
-
-The user enters information such as mood, stress level, sleep hours, and daily habits. The application stores the data locally and presents it through interactive visualizations and progress indicators.
-
-## 8. Expected Outcome
-
-The project is expected to provide a clean and interactive platform where users can easily monitor their mental wellness and daily habits.
-
-The dashboard will help users:
-
-* Understand their mood patterns.
-* Monitor stress and sleep.
-* Track healthy habits.
-* Identify changes in their wellness trends.
-* Maintain personal wellness records.
-* Practice simple mindfulness activities.
-
-The application is intended as a **wellness tracking and awareness tool and not as a medical diagnostic or treatment system**.
-
-## 9. Future Scope
-
-The project can be further enhanced by adding:
-
-* User authentication and profiles.
-* Cloud database integration.
-* AI-based personalized wellness insights.
-* More advanced data analytics.
-* Notifications and daily reminders.
-* Integration with wearable devices.
-* Professional mental health resource directories.
-* Mobile application support.
-* Backend API for secure data management.
-
-## 10. Conclusion
-
-The **Mental Health & Wellness Dashboard** aims to combine wellness tracking, data visualization, habit monitoring, journaling, and mindfulness activities into a single user-friendly interface. By presenting personal wellness information in an understandable visual format, the project can encourage users to become more aware of their habits and maintain healthier daily routines.
+The sensory reset guides users through three observations and can be replayed. Planner idea cards fill the existing goal form so users can edit the text and select a date before saving. The forest photograph is bundled locally (Unsplash image photo-1441974231531-c6227db76b6e).
